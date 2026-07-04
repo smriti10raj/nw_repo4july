@@ -6,6 +6,7 @@ import { SelectField } from "@/components/ui/field";
 import { ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.math.color;
 
@@ -75,10 +76,10 @@ function fromCelsius(value: number, unit: string): number {
 }
 
 export default function UnitConverterCalculator() {
-  const [category, setCategory] = React.useState<Category>("length");
-  const [from, setFrom] = React.useState(UNITS.length[2].value);
-  const [to, setTo] = React.useState(UNITS.length[5].value);
-  const [value, setValue] = React.useState(1);
+  const [category, setCategory] = useSharedState<Category>("category", "length");
+  const [from, setFrom] = useSharedState("from", UNITS.length[2].value);
+  const [to, setTo] = useSharedState("to", UNITS.length[5].value);
+  const [value, setValue] = useSharedState("value", 1);
 
   function changeCategory(cat: Category) {
     setCategory(cat);

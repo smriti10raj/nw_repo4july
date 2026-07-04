@@ -32,7 +32,12 @@ export function Footer() {
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-current/10 pt-6 text-xs text-[var(--muted)] sm:flex-row">
           <p>CalcVerse — built for calculations that just feel good to use.</p>
-          <p>Every calculation runs in your browser. Nothing you enter is stored or sent anywhere.</p>
+          <div className="flex items-center gap-4">
+            <p>Calculations run in your browser — nothing is saved unless you choose to share it.</p>
+            <Link href="/roadmap" className="shrink-0 font-medium transition-colors hover:text-[var(--foreground)]">
+              Build roadmap
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

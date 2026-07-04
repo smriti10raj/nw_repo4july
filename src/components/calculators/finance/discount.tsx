@@ -5,13 +5,14 @@ import { NumberField } from "@/components/ui/field";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatCurrency } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.finance.color;
 
 export default function DiscountCalculator() {
-  const [price, setPrice] = React.useState(120);
-  const [discount, setDiscount] = React.useState(25);
-  const [tax, setTax] = React.useState(7.5);
+  const [price, setPrice] = useSharedState("price", 120);
+  const [discount, setDiscount] = useSharedState("discount", 25);
+  const [tax, setTax] = useSharedState("tax", 7.5);
 
   const discounted = price * (1 - discount / 100);
   const taxAmount = discounted * (tax / 100);

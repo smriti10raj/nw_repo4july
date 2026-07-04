@@ -6,6 +6,7 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.health.color;
 
@@ -17,12 +18,12 @@ const CATEGORIES = [
 ];
 
 export default function BmiCalculator() {
-  const [units, setUnits] = React.useState<"metric" | "imperial">("metric");
-  const [heightCm, setHeightCm] = React.useState(170);
-  const [weightKg, setWeightKg] = React.useState(68);
-  const [heightFt, setHeightFt] = React.useState(5);
-  const [heightIn, setHeightIn] = React.useState(7);
-  const [weightLb, setWeightLb] = React.useState(150);
+  const [units, setUnits] = useSharedState<"metric" | "imperial">("units", "metric");
+  const [heightCm, setHeightCm] = useSharedState("heightCm", 170);
+  const [weightKg, setWeightKg] = useSharedState("weightKg", 68);
+  const [heightFt, setHeightFt] = useSharedState("heightFt", 5);
+  const [heightIn, setHeightIn] = useSharedState("heightIn", 7);
+  const [weightLb, setWeightLb] = useSharedState("weightLb", 150);
 
   const heightM =
     units === "metric" ? heightCm / 100 : (heightFt * 12 + heightIn) * 0.0254;

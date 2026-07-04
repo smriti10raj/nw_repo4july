@@ -140,8 +140,8 @@ export default function Home() {
         {[
           {
             icon: ShieldCheck,
-            title: "Private by design",
-            body: "Every calculation runs locally in your browser. Nothing you type is ever sent to a server.",
+            title: "Private by default",
+            body: "Every calculation runs locally in your browser. Nothing is saved unless you explicitly choose to share it.",
           },
           {
             icon: Zap,

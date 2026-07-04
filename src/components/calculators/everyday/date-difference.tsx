@@ -5,6 +5,7 @@ import { DateField } from "@/components/ui/field";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.everyday.color;
 
@@ -12,13 +13,15 @@ function todayIso() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function defaultEnd() {
+  const d = new Date();
+  d.setMonth(d.getMonth() + 3);
+  return d.toISOString().slice(0, 10);
+}
+
 export default function DateDifferenceCalculator() {
-  const [start, setStart] = React.useState(todayIso());
-  const [end, setEnd] = React.useState(() => {
-    const d = new Date();
-    d.setMonth(d.getMonth() + 3);
-    return d.toISOString().slice(0, 10);
-  });
+  const [start, setStart] = useSharedState("start", todayIso());
+  const [end, setEnd] = useSharedState("end", defaultEnd());
 
   const result = React.useMemo(() => {
     const startDate = new Date(start + "T00:00:00");

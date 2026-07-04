@@ -6,6 +6,7 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { cn, formatNumber } from "@/lib/utils";
 import { evaluate, type AngleMode } from "@/lib/expr-evaluator";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.math.color;
 
@@ -46,10 +47,10 @@ function Btn({
 }
 
 export default function ScientificCalculator() {
-  const [expr, setExpr] = React.useState("");
-  const [mode, setMode] = React.useState<AngleMode>("deg");
-  const [memory, setMemory] = React.useState(0);
-  const [history, setHistory] = React.useState<{ expr: string; result: string }[]>([]);
+  const [expr, setExpr] = useSharedState("expr", "");
+  const [mode, setMode] = useSharedState<AngleMode>("mode", "deg");
+  const [memory, setMemory] = useSharedState("memory", 0);
+  const [history, setHistory] = useSharedState<{ expr: string; result: string }[]>("history", []);
   const [error, setError] = React.useState(false);
 
   const preview = React.useMemo(() => {

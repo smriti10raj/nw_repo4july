@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s · CalcVerse",
   },
   description:
-    "16 fast, private, beautifully designed calculators for finance, health, math and everyday life. Nothing you enter ever leaves your browser.",
+    "16 fast, private, beautifully designed calculators for finance, health, math and everyday life. Save and share a calculation only if you choose to.",
   keywords: [
     "calculator",
     "loan calculator",

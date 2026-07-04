@@ -5,6 +5,7 @@ import { DateField } from "@/components/ui/field";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.everyday.color;
 
@@ -13,8 +14,8 @@ function todayIso() {
 }
 
 export default function AgeCalculator() {
-  const [birth, setBirth] = React.useState("2000-01-15");
-  const [asOf, setAsOf] = React.useState(todayIso());
+  const [birth, setBirth] = useSharedState("birth", "2000-01-15");
+  const [asOf, setAsOf] = useSharedState("asOf", todayIso());
 
   const result = React.useMemo(() => {
     const birthDate = new Date(birth + "T00:00:00");

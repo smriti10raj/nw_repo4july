@@ -5,6 +5,7 @@ import { NumberField, SelectField } from "@/components/ui/field";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatCurrency } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.finance.color;
 
@@ -17,11 +18,11 @@ const FREQUENCIES = [
 ];
 
 export default function CompoundInterestCalculator() {
-  const [principal, setPrincipal] = React.useState(10000);
-  const [rate, setRate] = React.useState(7);
-  const [years, setYears] = React.useState(15);
-  const [frequency, setFrequency] = React.useState("12");
-  const [contribution, setContribution] = React.useState(200);
+  const [principal, setPrincipal] = useSharedState("principal", 10000);
+  const [rate, setRate] = useSharedState("rate", 7);
+  const [years, setYears] = useSharedState("years", 15);
+  const [frequency, setFrequency] = useSharedState("frequency", "12");
+  const [contribution, setContribution] = useSharedState("contribution", 200);
 
   const n = Number(frequency);
   const r = rate / 100;

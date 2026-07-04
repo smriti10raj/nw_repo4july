@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { calculators, getCalculator } from "@/lib/calculators";
 import { calculatorComponents } from "@/components/calculators/registry";
 import { CalculatorShell } from "@/components/calculator-shell";
+import { CalculatorStateProvider } from "@/lib/calculator-state";
 
 export const dynamicParams = false;
 
@@ -36,8 +37,10 @@ export default async function CalculatorPage({ params }: { params: Params }) {
   if (!Component) notFound();
 
   return (
-    <CalculatorShell meta={meta}>
-      <Component />
-    </CalculatorShell>
+    <CalculatorStateProvider>
+      <CalculatorShell meta={meta}>
+        <Component />
+      </CalculatorShell>
+    </CalculatorStateProvider>
   );
 }

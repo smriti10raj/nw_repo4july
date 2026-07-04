@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { domains, calculatorsByDomain } from "@/lib/calculators";
 import type { CalculatorMeta } from "@/lib/calculators";
+import { SaveShareButton } from "@/components/save-share-button";
 
 export function CalculatorShell({
   meta,
@@ -31,22 +32,25 @@ export function CalculatorShell({
         <span className="text-[var(--foreground)]">{meta.name}</span>
       </nav>
 
-      <div className="mb-10 flex items-start gap-4">
-        <span
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg"
-          style={{
-            background: `linear-gradient(135deg, ${domain.color}, ${domain.color2})`,
-            boxShadow: `0 12px 30px -12px color-mix(in srgb, ${domain.color} 60%, transparent)`,
-          }}
-        >
-          <Icon className="h-6 w-6" />
-        </span>
-        <div>
-          <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            {meta.name}
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-[var(--muted)]">{meta.description}</p>
+      <div className="mb-10 flex flex-wrap items-start justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <span
+            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg"
+            style={{
+              background: `linear-gradient(135deg, ${domain.color}, ${domain.color2})`,
+              boxShadow: `0 12px 30px -12px color-mix(in srgb, ${domain.color} 60%, transparent)`,
+            }}
+          >
+            <Icon className="h-6 w-6" />
+          </span>
+          <div>
+            <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+              {meta.name}
+            </h1>
+            <p className="mt-1.5 max-w-2xl text-[var(--muted)]">{meta.description}</p>
+          </div>
         </div>
+        <SaveShareButton domain={meta.domain} slug={meta.slug} accent={domain.color} />
       </div>
 
       {children}

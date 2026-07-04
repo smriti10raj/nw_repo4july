@@ -6,13 +6,14 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.health.color;
 
 export default function WaterIntakeCalculator() {
-  const [weight, setWeight] = React.useState(70);
-  const [exerciseMinutes, setExerciseMinutes] = React.useState(30);
-  const [climate, setClimate] = React.useState<"temperate" | "hot">("temperate");
+  const [weight, setWeight] = useSharedState("weight", 70);
+  const [exerciseMinutes, setExerciseMinutes] = useSharedState("exerciseMinutes", 30);
+  const [climate, setClimate] = useSharedState<"temperate" | "hot">("climate", "temperate");
 
   const baseMl = weight * 35;
   const exerciseMl = (exerciseMinutes / 30) * 350;

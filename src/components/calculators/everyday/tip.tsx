@@ -6,14 +6,15 @@ import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatCurrency } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
 import { cn } from "@/lib/utils";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.everyday.color;
 const PRESETS = [10, 15, 18, 20, 25];
 
 export default function TipCalculator() {
-  const [bill, setBill] = React.useState(84.5);
-  const [tipPercent, setTipPercent] = React.useState(18);
-  const [people, setPeople] = React.useState(2);
+  const [bill, setBill] = useSharedState("bill", 84.5);
+  const [tipPercent, setTipPercent] = useSharedState("tipPercent", 18);
+  const [people, setPeople] = useSharedState("people", 2);
 
   const tipAmount = bill * (tipPercent / 100);
   const total = bill + tipAmount;

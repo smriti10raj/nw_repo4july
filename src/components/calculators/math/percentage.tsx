@@ -6,15 +6,16 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.math.color;
 
 type Mode = "of" | "is-what-percent" | "change";
 
 export default function PercentageCalculator() {
-  const [mode, setMode] = React.useState<Mode>("of");
-  const [a, setA] = React.useState(20);
-  const [b, setB] = React.useState(150);
+  const [mode, setMode] = useSharedState<Mode>("mode", "of");
+  const [a, setA] = useSharedState("a", 20);
+  const [b, setB] = useSharedState("b", 150);
 
   let result = 0;
   let label = "";

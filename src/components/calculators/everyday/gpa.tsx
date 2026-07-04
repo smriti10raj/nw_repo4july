@@ -5,6 +5,7 @@ import { Plus, Trash2 } from "lucide-react";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber, cn } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.everyday.color;
 
@@ -38,7 +39,7 @@ function makeId() {
 }
 
 export default function GpaCalculator() {
-  const [courses, setCourses] = React.useState<Course[]>([
+  const [courses, setCourses] = useSharedState<Course[]>("courses", [
     { id: makeId(), name: "Calculus I", grade: "A-", credits: 4 },
     { id: makeId(), name: "World History", grade: "B+", credits: 3 },
     { id: makeId(), name: "Chemistry", grade: "B", credits: 4 },

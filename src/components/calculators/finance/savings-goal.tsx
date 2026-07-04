@@ -6,15 +6,16 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatCurrency } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.finance.color;
 
 export default function SavingsGoalCalculator() {
-  const [mode, setMode] = React.useState<"projected" | "required">("projected");
-  const [goal, setGoal] = React.useState(50000);
-  const [monthly, setMonthly] = React.useState(400);
-  const [rate, setRate] = React.useState(6);
-  const [years, setYears] = React.useState(8);
+  const [mode, setMode] = useSharedState<"projected" | "required">("mode", "projected");
+  const [goal, setGoal] = useSharedState("goal", 50000);
+  const [monthly, setMonthly] = useSharedState("monthly", 400);
+  const [rate, setRate] = useSharedState("rate", 6);
+  const [years, setYears] = useSharedState("years", 8);
 
   const months = years * 12;
   const monthlyRate = rate / 100 / 12;

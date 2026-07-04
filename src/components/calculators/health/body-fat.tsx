@@ -6,6 +6,7 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.health.color;
 
@@ -30,11 +31,11 @@ function categoryFor(gender: "male" | "female", bf: number) {
 }
 
 export default function BodyFatCalculator() {
-  const [gender, setGender] = React.useState<"male" | "female">("male");
-  const [height, setHeight] = React.useState(175);
-  const [neck, setNeck] = React.useState(38);
-  const [waist, setWaist] = React.useState(85);
-  const [hip, setHip] = React.useState(95);
+  const [gender, setGender] = useSharedState<"male" | "female">("gender", "male");
+  const [height, setHeight] = useSharedState("height", 175);
+  const [neck, setNeck] = useSharedState("neck", 38);
+  const [waist, setWaist] = useSharedState("waist", 85);
+  const [hip, setHip] = useSharedState("hip", 95);
 
   const bodyFat = React.useMemo(() => {
     const log10 = Math.log10;

@@ -6,14 +6,15 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatCurrency, formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.finance.color;
 
 export default function LoanEmiCalculator() {
-  const [principal, setPrincipal] = React.useState(250000);
-  const [rate, setRate] = React.useState(6.5);
-  const [termUnit, setTermUnit] = React.useState<"years" | "months">("years");
-  const [term, setTerm] = React.useState(30);
+  const [principal, setPrincipal] = useSharedState("principal", 250000);
+  const [rate, setRate] = useSharedState("rate", 6.5);
+  const [termUnit, setTermUnit] = useSharedState<"years" | "months">("termUnit", "years");
+  const [term, setTerm] = useSharedState("term", 30);
 
   const months = termUnit === "years" ? term * 12 : term;
   const monthlyRate = rate / 100 / 12;

@@ -6,6 +6,7 @@ import { SegmentedControl } from "@/components/ui/segmented";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.health.color;
 
@@ -18,11 +19,11 @@ const ACTIVITY = [
 ];
 
 export default function CalorieBmrCalculator() {
-  const [gender, setGender] = React.useState<"male" | "female">("male");
-  const [age, setAge] = React.useState(30);
-  const [height, setHeight] = React.useState(175);
-  const [weight, setWeight] = React.useState(72);
-  const [activity, setActivity] = React.useState("1.55");
+  const [gender, setGender] = useSharedState<"male" | "female">("gender", "male");
+  const [age, setAge] = useSharedState("age", 30);
+  const [height, setHeight] = useSharedState("height", 175);
+  const [weight, setWeight] = useSharedState("weight", 72);
+  const [activity, setActivity] = useSharedState("activity", "1.55");
 
   const bmr =
     gender === "male"

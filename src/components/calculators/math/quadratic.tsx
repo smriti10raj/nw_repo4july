@@ -5,13 +5,14 @@ import { NumberField } from "@/components/ui/field";
 import { ResultPanel, ResultStat } from "@/components/ui/stat";
 import { formatNumber } from "@/lib/utils";
 import { domains } from "@/lib/calculators";
+import { useSharedState } from "@/lib/calculator-state";
 
 const ACCENT = domains.math.color;
 
 export default function QuadraticCalculator() {
-  const [a, setA] = React.useState(1);
-  const [b, setB] = React.useState(-3);
-  const [c, setC] = React.useState(2);
+  const [a, setA] = useSharedState("a", 1);
+  const [b, setB] = useSharedState("b", -3);
+  const [c, setC] = useSharedState("c", 2);
 
   const discriminant = b * b - 4 * a * c;
   const vertexX = a !== 0 ? -b / (2 * a) : 0;
