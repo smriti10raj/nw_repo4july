@@ -1,0 +1,13 @@
+{
+  "name": "CalcVerse — Beautiful calculators for every domain",
+  "short_name": "CalcVerse",
+  "description": "16 fast, private, beautifully designed calculators for finance, health, math and everyday life.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "icons": [
+    { "src": "/icon", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-icon", "sizes": "180x180", "type": "image/png" }
+  ]
+}
